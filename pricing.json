@@ -25,6 +25,14 @@
       "cta": "Talk to sales", 
       "highlight": false, 
       "features": ["Unlimited books", "Everything in Growth", "Multi-currency", "Priority support"]
-    }
+    },
+    {
+      "name": "Team",
+      "monthly": 29, 
+      "yearly": 260, 
+      "cta": "Start free", 
+      "highlight": true, 
+      "features": ["15 books", "Everything in Growth", "Team roles"]
+    
   ]
 }
