@@ -3,7 +3,7 @@ import json
 import sys
 PRICING = json.load(open("pricing.json"))
 DISCOUNT = PRICING["yearly_discount"]
-REQUIRED = ("name", "monthly", "yearly", "cta", "hightlight", "features")
+REQUIRED = ("name", "monthly", "yearly", "cta", "highlight", "features")
 def main():
   plans = PRICING["plans"]
   failures = []
@@ -15,11 +15,11 @@ def main():
         failures.append(f'{name}: missing "{key}"')
     if "monthly" in plan and "yearly" in plan:
       expected = round(plan["monthly"] * 12 * DISCOUNT)
-      if plan["yearly"] !=expected:
-        failure.append(f"{name}; yearly price ${plan['yearly']} does not match "
-                       f"12 x ${plan['monthly']} at {int(DISCOUNT * 100)}% (${expexted})")
+      if plan["yearly"] != expected:
+        failures.append(f"{name}: yearly price ${plan['yearly']} does not match "
+                       f"12 x ${plan['monthly']} at {int(DISCOUNT * 100)}% (${expected})")
     if plan.get("highlight"): 
-      highlighted +=1
+      highlighted += 1
     if len(plan.get("features") or []) < 3:
       failures.append(f"{name}: fewer than 3 features")
 
