@@ -7,7 +7,7 @@
       "monthly": 9, 
       "yearly": 86, 
       "cta": "Start free", 
-      "highlight" false, 
+      "highlight": false, 
       "features": ["1 book", "Invoicing", "Bank sync"]
     }, 
     {
