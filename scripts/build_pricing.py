@@ -12,14 +12,14 @@ def card(plan):
   features = "".join(f"<li>{feature}</li>" for feature in plan["features"])
   return ('<div class="' + klass + '" data-monthly="' + str(monthly) + '" data-yearly="' + str(yearly) + '">'
           '<h3>' + plan["name"] + '</h3>'
-          '<p class= "price"><span class="amount">$' + str(monthly) + '</span><span class="per">/mo</span></p>'
-          '<a class="cta" href="#">' + plan["cta"] + '</a<>ul>' + features + '</ul></div>') 
+          '<p class="price"><span class="amount">$' + str(monthly) + '</span><span class="per">/mo</span></p>'
+          '<a class="cta" href="#">' + plan["cta"] + '</a><ul>' + features + '</ul></div>') 
 def main():
   cards = "".join(card(plan) for plan in PRICING["plans"])
   product = PRICING["product"]
   body = ("<h1>" + product + ' pricing</h1>'
-          '<p class ="lead">Simple plans for freelance bookkeeprs. Switch to yearly to save 20%. </p>'
-          '<div class="toggle"><button id="monthly" class="on">Monthly</butotn>'
+          '<p class="lead">Simple plans for freelance bookeepers. Switch to yearly to save 20%.</p>'
+          '<div class="toggle"><button id="monthly" class="on">Monthly</button>'
           '<button id="yearly">Yearly</button></div>'
           '<div class="grid">' + cards + '</div>')
   SITE.mkdir(exist_ok=True)
