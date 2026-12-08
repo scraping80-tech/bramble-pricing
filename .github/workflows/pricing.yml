@@ -6,7 +6,7 @@ on:
     branches: [main]
 permissions:
   contents: read
-  pages: read
+  pages: write
   id-token: write
 jobs:
   check:
@@ -24,7 +24,7 @@ jobs:
         if: always()
         run: cat pricing-report.md >> "$GITHUB_STEP_SUMMARY"
   build:
-    run-on: ubuntu-24.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -46,7 +46,7 @@ jobs:
           python-version: "3.12"
       - run: python scripts/build_pricing.py
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifacts@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - uses: actions/deploy-pages@v4
