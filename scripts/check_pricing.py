@@ -9,19 +9,19 @@ def main():
   failures = []
   highlighted = 0
   for plan in plans:
-    name  = plan.get("name", "unamed plan")
+    name  = plan.get("name", "unnamed plan")
     for key in REQUIRED:
       if key not in plan:
         failures.append(f'{name}: missing "{key}"')
     if "monthly" in plan and "yearly" in plan:
       expected = round(plan["monthly"] * 12 * DISCOUNT)
       if plan["yearly"] !=expected:
-        failure.append(f"{name}; yearly price ${plan['yearly]} does not match "
+        failure.append(f"{name}; yearly price ${plan['yearly']} does not match "
                        f"12 x ${plan['monthly']} at {int(DISCOUNT * 100)}% (${expexted})")
     if plan.get("highlight"): 
-      hightlighted +=1
+      highlighted +=1
     if len(plan.get("features") or []) < 3:
-      failures.append(f"{name} fewer than 3 features")
+      failures.append(f"{name}: fewer than 3 features")
 
   if highlighted != 1: 
     failures.append(f"{highlighted} plans are highlighted, exactly 1 should be")
