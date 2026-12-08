@@ -7,14 +7,14 @@
       "monthly": 9, 
       "yearly": 86, 
       "cta": "Start free", 
-      "hightlight" false, 
+      "highlight" false, 
       "features": ["1 book", "Invoicing", "Bank sync"]
     }, 
     {
       "name": "Growth", 
       "monthly": 19, 
       "yearly": 182, 
-      "cta", "Start free", 
+      "cta": "Start free", 
       "highlight": true, 
       "features": ["5 books", "Everything in Starter", "Receipt capture", "Quarterly reports"]
     },
@@ -23,8 +23,8 @@
       "monthly": 49, 
       "yearly": 470, 
       "cta": "Talk to sales", 
-      "highligh": false, 
-      "features": ["Unlimited books", "Everything in Grwoth", "Multi-currency", "Priority support"]
+      "highlight": false, 
+      "features": ["Unlimited books", "Everything in Growth", "Multi-currency", "Priority support"]
     }
   ]
 }
